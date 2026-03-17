@@ -25,6 +25,16 @@ public class User {
 
     public String token;
 
+    public String symmetric_key;
+
+    public String symmetric_text;
+
+    public String asymmetric_private_key;
+
+    public String asymmetric_public_key;
+
+    public String asymmetric_text;
+
     public User() {
     }
 
