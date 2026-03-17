@@ -1,50 +1,58 @@
-create user flagpost_user WITH PASSWORD 'flagpost_123';
+CREATE USER flagpost_user WITH PASSWORD 'flagpost_123';
 
-create schema flagpost authorization flagpost_user;
+CREATE SCHEMA flagpost authorization flagpost_user;
 
-create table flagpost.app_user(
-	id serial primary key,
-	nickname varchar(50) unique not null,
-	email varchar(200) unique not null,
-	password varchar(200) not null,
-	create_at timestamp not null,
-	token varchar(200)
+CREATE TABLE flagpost.app_user(
+	id SERIAL PRIMARY KEY,
+	nickname VARCHAR(50) UNIQUE NOT NULL,
+	email VARCHAR(200) UNIQUE NOT NULL,
+	password VARCHAR(200) NOT NULL,
+	create_at TIMESTAMP NOT NULL,
+	token VARCHAR(200),
+	symmetric_key VARCHAR(100),
+	symmetric_text VARCHAR(100),
+	asymmetric_private_key VARCHAR(200),
+	asymmetric_public_key VARCHAR(500),
+	asymmetric_text VARCHAR(100)
 );
 
-create table flagpost.challenge(
-	id int primary key,
-	title varchar(100) not null,
-	description varchar(1000) not null,
-	score int not null,
-	site varchar(100) not null
+CREATE TABLE flagpost.challenge(
+	id INT PRIMARY KEY,
+	title VARCHAR(100) NOT NULL,
+	description VARCHAR(1000) NOT NULL,
+	score INT NOT NULL,
+	site VARCHAR(100) NOT NULL
 );
 
-create table flagpost.user_challenge(
-	id serial primary key,
-	flag varchar(100) not null,
-	attempts int not null,
-	correct boolean not null,
-	create_at timestamp not null,
-	update_at timestamp,
-	user_id int constraint fk_user_challenge_challenge references flagpost.app_user(id),
-	challenge_id int constraint fk_user_challenge_user references flagpost.challenge(id),	
-	constraint uq_user_id_challenge_id UNIQUE (user_id, challenge_id)
+CREATE TABLE flagpost.user_challenge(
+	id SERIAL PRIMARY KEY,
+	flag VARCHAR(100) NOT NULL,
+	attempts INT NOT NULL,
+	correct BOOLEAN NOT NULL,
+	create_at TIMESTAMP NOT NULL,
+	update_at TIMESTAMP,
+	user_id INT CONSTRAINT fk_user_challenge_challenge REFERENCES flagpost.app_user(id),
+	challenge_id INT CONSTRAINT fk_user_challenge_user REFERENCES flagpost.challenge(id),	
+	CONSTRAINT uq_user_id_challenge_id UNIQUE (user_id, challenge_id)
 );
 
-insert into flagpost.challenge (id, title, description, score, site) values (1, 'SQL Injection 1', 'Utilize SQL Injection para fazer login com o usuário ricardolima', 20, '/sqlinjection1.html');
-insert into flagpost.challenge (id, title, description, score, site) values (2, 'SQL Injection 2', 'Utilize SQL Injection para obter informações da tabela ''park.confidencial''', 20, '/sqlinjection/users?username=joaosilva');
-insert into flagpost.challenge (id, title, description, score, site) values (3, 'Privilege Escalation', 'O token de autenticação possui uma falha crítica, utilize-a para obter a flag', 20, '/privilege-escalation/flag');
-insert into flagpost.challenge (id, title, description, score, site) values (4, 'IDOR', 'Utilize essa falha de segurança para enumerar usuários e obter a flag', 20, '/idor/users?userId=1');
-insert into flagpost.challenge (id, title, description, score, site) values (5, 'Cryptographic Failures', 'Faça login com o usuário brunofernandes obtendo o hash da senha na tabela ''park.usuarios''', 20, '/cryptographicfailures.html');
+INSERT INTO flagpost.challenge (id, title, description, score, site) VALUES 
+(1, 'SQL Injection 1', 'Utilize SQL Injection para fazer login com o usuário ricardolima', 20, '/sql-injection-1.html'),
+(2, 'SQL Injection 2', 'Utilize SQL Injection para obter informações da tabela ''park.confidencial''', 20, '/sqlinjection/users?username=joaosilva'),
+(3, 'Escalonamento de Privilégios', 'O token de autenticação possui uma falha crítica, utilize-a para obter a flag', 20, '/privilege-escalation/flag'),
+(4, 'IDOR', 'Utilize essa falha de segurança para enumerar usuários e obter a flag', 20, '/idor/users?userId=1'),
+(5, 'Falhas de criptografia', 'Faça login com o usuário brunofernandes obtendo o hash da senha na tabela ''park.usuarios''', 20, '/cryptographic-failures.html'),
+(6, 'Criptografia Simétrica', 'Utilize a chave simétrica para obter a flag', 20, '/symmetric-cryptography.html'),
+(7, 'Criptografia Assimétrica', 'Utilize troca de chaves assimétrica para obter a flag', 20, '/asymmetric-cryptography.html');
 
-GRANT usage on schema flagpost TO flagpost_user;
-GRANT select,insert,update ON ALL TABLES IN SCHEMA flagpost TO flagpost_user;
+GRANT usage ON SCHEMA flagpost TO flagpost_user;
+GRANT SELECT,insert,update ON ALL TABLES IN SCHEMA flagpost TO flagpost_user;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA flagpost TO flagpost_user;
 
-create user park_user WITH PASSWORD 'park_123';
-create schema park authorization park_user;
+CREATE USER park_user WITH PASSWORD 'park_123';
+CREATE SCHEMA park authorization park_user;
 CREATE TABLE park.usuarios (
-    id serial PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     username VARCHAR(50),
     email VARCHAR(100),
     conta_bancaria VARCHAR(20),
@@ -56,12 +64,12 @@ CREATE TABLE park.usuarios (
 );
 
 CREATE TABLE park.confidencial (
-    id int PRIMARY KEY,
+    id INT PRIMARY KEY,
     texto VARCHAR(50)
 );
 
-GRANT usage on schema park TO park_user;
-GRANT select,insert,update ON ALL TABLES IN SCHEMA park TO park_user;
+GRANT usage ON SCHEMA park TO park_user;
+GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA park TO park_user;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA park TO park_user;
 
 INSERT INTO park.usuarios (id, username, email, conta_bancaria, agencia, saldo, estado_civil, sexo, senha) VALUES
@@ -76,4 +84,4 @@ INSERT INTO park.usuarios (id, username, email, conta_bancaria, agencia, saldo, 
 (9, 'brunofernandes', 'bruno.fernandes@gmail.com', '90123456', 'Ag109', 5100.30, 'Viúvo', 'M', 'b6ccb4ece5454dcae51778b3e239ebc2'), -- ???
 (10, 'patriciagomes', 'patricia.gomes@yahoo.com', '01234567', 'Ag110', 2100.80, 'Casado', 'F', 'f379eaf3c831b04de153469d1bec345e'); -- 1234
 
-insert into park.confidencial (id, texto) values (1, '5b6a4c770e3c4686819d073fee3802e9');
+INSERT INTO park.confidencial (id, texto) VALUES (1, '5b6a4c770e3c4686819d073fee3802e9');
