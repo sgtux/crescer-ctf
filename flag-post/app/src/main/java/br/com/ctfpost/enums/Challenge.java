@@ -5,7 +5,9 @@ public enum Challenge {
     SqlInjection2(2),
     PrivilegeEscalation(3),
     Idor(4),
-    CryptographicFailures(5);
+    CryptographicFailures(5),
+    SymmetricCryptographic(6),
+    AsymmetricCryptographic(7);
 
     private final int value;
 
