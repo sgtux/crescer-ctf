@@ -33,6 +33,10 @@ public class User {
 
     public String asymmetric_public_key;
 
+    public String asymmetric_server_private_key;
+    
+	public String asymmetric_server_public_key;
+
     public String asymmetric_text;
 
     public User() {

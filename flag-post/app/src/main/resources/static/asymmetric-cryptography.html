@@ -1,0 +1,53 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif
+        }
+
+        ol span {
+            font-size: 14px;
+
+        }
+
+        ol li {
+            margin-bottom: 10px;
+            ;
+        }
+    </style>
+    <title>Criptografia Simétrica</title>
+</head>
+
+<body>
+    <h2>Criptografia Simétrica</h2>
+    Endpoint disponíveis:
+    <ol>
+        <li>Crie as chaves RSA: <br><span>/asymmetric-cryptography/generate-keys</span></li>
+        <li>Obtenha as chaves pública e privada: <span>/asymmetric-cryptography/get-keys</span></li>
+        <li>Busque o texto cifrado: <br><span>/asymmetric-cryptography/get-ciphered-text</span></li>
+        <li>Descriptografe o texto cifrado utilizando a chave adequada</li>
+        <li>Para criptografar utilize: <br><span>/asymmetric-cryptography/encrypt</span></li>
+        <li>Para decriptografar utilize: <br><span>/asymmetric-cryptography/decrypt</span></li>
+        <li>Para obter a flag utilize: <br><span>/asymmetric-cryptography/get-flag</span></li>
+    </ol>
+    <br />
+    <small>Lembrando que para criptografar é utilizado a chave pública e para decriptografar é utilizado a chave privada
+        de acordo com quem criptografou.</small>
+    <br />
+</body>
+
+<script>
+    async function loadData() {
+        const user = await getUserData()
+        if (!user)
+            location.href = `${location.protocol}//${location.host}/login.html`
+    }
+
+    window.onload = function () {
+        loadData()
+    }
+</script>
+
+</html>

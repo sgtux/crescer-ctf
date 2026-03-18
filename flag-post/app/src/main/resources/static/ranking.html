@@ -94,7 +94,14 @@
 </body>
 
 <script>
-    async function loadData() {
+
+    async function loadUserData() {
+        const user = await getUserData()
+        if (!user)
+            location.href = `${location.protocol}//${location.host}/login.html`
+    }
+
+    async function loadRankingData() {
         const list = await getRanking()
         let html = ''
         for (let item of list) {
@@ -102,9 +109,10 @@
         }
         document.getElementById('tbodyScore').innerHTML = html
     }
-
+    
     window.onload = function () {
-        loadData()
+        loadUserData()
+        loadRankingData()
     }
 </script>
 
