@@ -43,9 +43,10 @@ INSERT INTO flagpost.challenge (id, title, description, score, site) VALUES
 (2, 'SQL Injection 2', 'Utilize SQL Injection para obter informações da tabela ''park.confidencial''', 20, '/sqlinjection/users?username=joaosilva'),
 (3, 'Escalonamento de Privilégios', 'O token de autenticação possui uma falha crítica, utilize-a para obter a flag', 20, '/privilege-escalation/flag'),
 (4, 'IDOR', 'Utilize essa falha de segurança para enumerar usuários e obter a flag', 20, '/idor/users?userId=1'),
-(5, 'Falhas de criptografia', 'Faça login com o usuário brunofernandes obtendo o hash da senha na tabela ''park.usuarios''', 20, '/cryptographic-failures.html'),
+(5, 'Falhas de Criptografia', 'Faça login com o usuário brunofernandes obtendo o hash da senha na tabela ''park.usuarios''', 20, '/cryptographic-failures.html'),
 (6, 'Criptografia Simétrica', 'Utilize Criptografia Simétrica para obter a flag', 20, '/symmetric-cryptography.html'),
-(7, 'Criptografia Assimétrica', 'Utilize Criptografia Assimétrica para obter a flag', 20, '/asymmetric-cryptography.html');
+(7, 'Criptografia Assimétrica', 'Utilize Criptografia Assimétrica para obter a flag', 20, '/asymmetric-cryptography.html'),
+(8, 'Tratamento Inadequado de Erros', 'Force um erro na aplicação para obter a flag', 20, '/mishandling-error.html');
 
 GRANT usage ON SCHEMA flagpost TO flagpost_user;
 GRANT SELECT,insert,update ON ALL TABLES IN SCHEMA flagpost TO flagpost_user;

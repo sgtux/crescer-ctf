@@ -1,0 +1,57 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif
+        }
+
+        ol span {
+            font-size: 14px;
+
+        }
+
+        ol li {
+            margin-bottom: 10px;
+        }
+    </style>
+    <title>Tratamento Inadequado de Erros</title>
+</head>
+
+<body>
+    <h2>Tratamento Inadequado de Erros</h2>
+    <input id="n1" placeholder="Número 1" maxlength="3" /><br /><br />
+    <input id="n2" placeholder="Número 2" maxlength="3" /><br /><br />
+    <span>Resultado: </span>
+    <span id="resultado"></span>
+    <br /><br />
+    <button class="btn-default" onclick="divide()">Enviar</button><br /><br />
+    <script type="text/javascript" src="./js/app.js"></script>
+</body>
+
+<script>
+
+    async function divide() {
+        var n1 = document.getElementById('n1').value
+        var n2 = document.getElementById('n2').value
+        document.getElementById('resultado').innerText = ''
+        const response = await fetch(`/mishandling-error/divide?n1=${n1}&n2=${n2}`)
+        if (response.status === 200){
+            const result = await response.json()
+            document.getElementById('resultado').innerText = result
+        }
+    }
+
+    async function loadData() {
+        const user = await getUserData()
+        if (!user)
+            location.href = `${location.protocol}//${location.host}/login.html`
+    }
+
+    window.onload = function () {
+        loadData()
+    }
+</script>
+
+</html>

@@ -7,7 +7,8 @@ public enum Challenge {
     Idor(4),
     CryptographicFailures(5),
     SymmetricCryptographic(6),
-    AsymmetricCryptographic(7);
+    AsymmetricCryptographic(7),
+    MishandlingError(8);
 
     private final int value;
 
