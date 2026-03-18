@@ -147,7 +147,7 @@ function mountFlagsContainer(flags) {
             showAlert = false
         }
         html += '<div><div class="flag-container-title-box">'
-        html += `<h2>${item.title}</h2>`
+        html += `<h2>${item.challengeId} - ${item.title}</h2>`
         html += `<span>${item.correct ? item.score : 0}/${item.score}</span>`
         html += '</div >'
         html += `<h4 class="flag-description">${item.description}</h4>`
