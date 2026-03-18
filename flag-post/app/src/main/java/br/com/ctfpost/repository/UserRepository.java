@@ -50,13 +50,17 @@ public class UserRepository {
                 .executeUpdate();
     }
 
-    public void updateAsymmetricKey(int userId, String privateKey, String publicKey, String symmetricText) {
-        var sql = "update flagpost.app_user set asymmetric_private_key = :privateKey, asymmetric_public_key = :publicKey, asymmetric_text = :asymmetric_text where id = :id";
+    @Transactional
+    public void updateAsymmetricKeys(int userId, String privateKey, String publicKey, String asymmetricText,
+            String serverPrivateKey, String serverPublicKey) {
+        var sql = "update flagpost.app_user set asymmetric_private_key = :privateKey, asymmetric_public_key = :publicKey, asymmetric_text = :asymmetric_text, asymmetric_server_private_key = :asymmetric_server_private_key, asymmetric_server_public_key = :asymmetric_server_public_key where id = :id";
         entityManager.createNativeQuery(sql)
                 .setParameter("id", userId)
                 .setParameter("privateKey", privateKey)
                 .setParameter("publicKey", publicKey)
-                .setParameter("asymmetric_text", symmetricText)                
+                .setParameter("asymmetric_text", asymmetricText)
+                .setParameter("asymmetric_server_private_key", serverPrivateKey)
+                .setParameter("asymmetric_server_public_key", serverPublicKey)
                 .executeUpdate();
     }
 

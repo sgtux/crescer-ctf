@@ -11,8 +11,10 @@ CREATE TABLE flagpost.app_user(
 	token VARCHAR(200),
 	symmetric_key VARCHAR(100),
 	symmetric_text VARCHAR(100),
-	asymmetric_private_key VARCHAR(200),
-	asymmetric_public_key VARCHAR(500),
+	asymmetric_private_key VARCHAR(2048),
+	asymmetric_public_key VARCHAR(512),
+	asymmetric_server_private_key VARCHAR(2048),
+	asymmetric_server_public_key VARCHAR(512),
 	asymmetric_text VARCHAR(100)
 );
 
@@ -42,8 +44,8 @@ INSERT INTO flagpost.challenge (id, title, description, score, site) VALUES
 (3, 'Escalonamento de Privilégios', 'O token de autenticação possui uma falha crítica, utilize-a para obter a flag', 20, '/privilege-escalation/flag'),
 (4, 'IDOR', 'Utilize essa falha de segurança para enumerar usuários e obter a flag', 20, '/idor/users?userId=1'),
 (5, 'Falhas de criptografia', 'Faça login com o usuário brunofernandes obtendo o hash da senha na tabela ''park.usuarios''', 20, '/cryptographic-failures.html'),
-(6, 'Criptografia Simétrica', 'Utilize a chave simétrica para obter a flag', 20, '/symmetric-cryptography.html'),
-(7, 'Criptografia Assimétrica', 'Utilize troca de chaves assimétrica para obter a flag', 20, '/asymmetric-cryptography.html');
+(6, 'Criptografia Simétrica', 'Utilize Criptografia Simétrica para obter a flag', 20, '/symmetric-cryptography.html'),
+(7, 'Criptografia Assimétrica', 'Utilize Criptografia Assimétrica para obter a flag', 20, '/asymmetric-cryptography.html');
 
 GRANT usage ON SCHEMA flagpost TO flagpost_user;
 GRANT SELECT,insert,update ON ALL TABLES IN SCHEMA flagpost TO flagpost_user;

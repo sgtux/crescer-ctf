@@ -9,6 +9,17 @@
     <br />
     <div id="result"></div>
     <script>
+
+        async function loadData() {
+            const user = await getUserData()
+            if (!user)
+                location.href = `${location.protocol}//${location.host}/login.html`
+        }
+
+        window.onload = function () {
+            loadData()
+        }
+
         async function login() {
             const username = document.getElementById('username').value
             const senha = document.getElementById('senha').value
@@ -19,9 +30,9 @@
             try {
                 const elem = document.getElementById('result')
                 const result = await fetch('/sqlinjection/login', { method: 'POST', body, headers })
-                if([401, 403].includes(result.status)){
+                if ([401, 403].includes(result.status)) {
                     elem.innerText = await result.text()
-                }else if(result.status === 200){                    
+                } else if (result.status === 200) {
                     elem.innerText = 'Sucesso com ' + (await result.json()).username
                 }
             } catch (ex) {
