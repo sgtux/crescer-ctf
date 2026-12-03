@@ -1,39 +1,81 @@
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR">
 
 <head>
-
-    <head>
-        <title>CTF - CRESCER</title>
-        <link rel="stylesheet" href="./css/style.css" />
-    </head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CTF - CRESCER</title>
+    <link rel="stylesheet" href="./css/style.css" />
 </head>
 
 <body>
     <div class="toolbar">
-        <span>CTF - CRESCER</span>
-        <button class="btn-default" onclick="logout()">DESLOGAR</button>
+        <a class="toolbar-brand" href="/">CTF - CRESCER</a>
+        <nav class="toolbar-nav">
+            <a class="toolbar-link active" href="/">Desafios</a>
+            <a class="toolbar-link" href="/ranking.html">Ranking</a>
+            <button class="btn-default" onclick="logout()">Deslogar</button>
+        </nav>
     </div>
 
     <div class="home-container">
-        <h2 id="welcome-title"></h2>
-        <h5 id="welcome-create-date"></h5>
+        <div class="card">
+            <div class="welcome-card">
+                <div>
+                    <h2 class="page-title" id="welcome-title"></h2>
+                    <h5 class="page-subtitle" id="welcome-create-date"></h5>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-value" id="stat-solved">-</span>
+                        <span class="stat-label">Resolvidos</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="stat-score">-</span>
+                        <span class="stat-label">Pontuação</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h3 class="section-title">Desafios</h3>
+            <span class="section-score">Pontuação: <strong id="total-score">-</strong></span>
+        </div>
         <div id="flags-container"></div>
     </div>
     <script type="text/javascript" src="./js/app.js"></script>
 </body>
 
 <script>
+    function updateStats(flags) {
+        const solved = flags.filter(f => f.correct)
+        const score = solved.reduce((sum, f) => sum + f.score, 0)
+        const total = flags.reduce((sum, f) => sum + f.score, 0)
+        document.getElementById('stat-solved').innerText = `${solved.length}/${flags.length}`
+        document.getElementById('stat-score').innerText = `${score}/${total}`
+        document.getElementById('total-score').innerText = `${score}/${total}`
+        const percent = total ? (score / total) * 100 : 0
+        document.getElementById('progress-bar').style.width = `${percent}%`
+    }
+
     async function loadData() {
         const user = await getUserData()
-        if (!user)
+        if (!user) {
             location.href = `${location.protocol}//${location.host}/login.html`
+            return
+        }
         const welcomeEl = document.getElementById('welcome-title')
         const welcomeCreateDateEl = document.getElementById('welcome-create-date')
         welcomeEl.innerText = `Olá, ${user.nickname}!`
         welcomeCreateDateEl.innerText = `Criado em ${user.createAtFormatted}`
         const flags = await getUserFlags()
-        if ((flags || {}.length)) {
+        if (flags && flags.length) {
             mountFlagsContainer(flags)
+            updateStats(flags)
         }
     }
 

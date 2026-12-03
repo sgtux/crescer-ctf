@@ -1,90 +1,175 @@
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR">
 
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CTF - CRESCER</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <style>
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: var(--text);
+        }
 
-    <head>
-        <title>CTF - CRESCER</title>
-        <link rel="stylesheet" href="./css/style.css" />
-        <meta charset="utf-8" />
-        <style>
-            body {
-                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        .ranking-table th {
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--green1);
+            padding: 10px 16px;
+            border-bottom: 2px solid var(--green4);
+        }
+
+        .ranking-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--green5);
+            font-size: 16px;
+        }
+
+        .ranking-table tbody tr {
+            transition: background-color 200ms;
+        }
+
+        .ranking-table tbody tr:hover {
+            background-color: #0006;
+        }
+
+        .ranking-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .col-row {
+            width: 50px;
+            text-align: center !important;
+            color: var(--text);
+            opacity: .6;
+            font-size: 14px !important;
+        }
+
+        .players-count {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text);
+            background-color: #0008;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .players-count strong {
+            color: var(--green2);
+        }
+
+        .col-position {
+            width: 60px;
+            text-align: center !important;
+        }
+
+        .col-score {
+            width: 120px;
+            text-align: right !important;
+        }
+
+        .position {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 50%;
+            background-color: #0008;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .rank-1 .position {
+            background-color: #d4af37;
+            color: #1c1c1c;
+        }
+
+        .rank-2 .position {
+            background-color: #c0c0c0;
+            color: #1c1c1c;
+        }
+
+        .rank-3 .position {
+            background-color: #cd7f32;
+            color: #1c1c1c;
+        }
+
+        .rank-1 td,
+        .rank-2 td,
+        .rank-3 td {
+            font-weight: bold;
+        }
+
+        .score {
+            color: var(--green2);
+            font-weight: bold;
+        }
+
+        .current-user {
+            background-color: #3e6a3d55;
+        }
+
+        .current-user .nickname::after {
+            content: " (você)";
+            color: var(--green1);
+            font-size: 13px;
+            font-weight: normal;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: var(--text);
+            opacity: .7;
+        }
+
+        @media (max-width: 600px) {
+            .ranking-table td {
+                padding: 12px 8px;
             }
 
-            table {
-                width: 100%;
-                border-collapse: collapse;
-                margin-bottom: 20px;
-                background-color: #0000;
-                box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
-                color: white;
+            .col-score {
+                width: 80px;
             }
-
-            thead {
-                background-color: #3e6a3d;
-            }
-
-            th,
-            td {
-                padding: 12px 16px;
-                text-align: left;
-                border-bottom: 1px solid #ddd;
-            }
-
-            @media (max-width: 600px) {
-
-                table,
-                thead,
-                tbody,
-                th,
-                td,
-                tr {
-                    display: block;
-                }
-
-                tr {
-                    margin-bottom: 15px;
-                }
-
-                th {
-                    display: none;
-                }
-
-                td {
-                    position: relative;
-                    padding-left: 50%;
-                }
-
-                td::before {
-                    content: attr(data-label);
-                    position: absolute;
-                    left: 16px;
-                    font-weight: bold;
-                    color: #555;
-                }
-            }
-        </style>
-    </head>
+        }
+    </style>
 </head>
 
 <body>
     <div class="toolbar">
-        <span>CTF - CRESCER</span>
-        <button class="btn-default" onclick="logout()">DESLOGAR</button>
+        <a class="toolbar-brand" href="/">CTF - CRESCER</a>
+        <nav class="toolbar-nav">
+            <a class="toolbar-link" href="/">Desafios</a>
+            <a class="toolbar-link active" href="/ranking.html">Ranking</a>
+            <button class="btn-default" onclick="logout()">Deslogar</button>
+        </nav>
     </div>
 
     <div class="home-container">
-        <div id="flags-container">
-            <table id="tableScore" border="1">
+        <div class="card">
+            <h2 class="page-title">Ranking</h2>
+            <h5 class="page-subtitle">Classificação dos participantes por pontuação</h5>
+            <span class="players-count">Jogadores: <strong id="players-count">-</strong></span>
+        </div>
+
+        <div class="card" style="margin-top: 20px; padding: 8px;">
+            <table class="ranking-table" id="tableScore">
                 <thead>
                     <tr>
+                        <th class="col-row">Nº</th>
+                        <th class="col-position">Posição</th>
                         <th>Nickname</th>
-                        <th>Pontuação</th>
+                        <th class="col-score">Pontuação</th>
                     </tr>
                 </thead>
                 <tbody id="tbodyScore">
                     <tr>
-                        <td></td>
+                        <td colspan="4" class="empty-state">Carregando...</td>
                     </tr>
                 </tbody>
             </table>
@@ -94,24 +179,49 @@
 </body>
 
 <script>
+    let currentUser = null
 
     async function loadUserData() {
         const user = await getUserData()
-        if (!user)
+        if (!user) {
             location.href = `${location.protocol}//${location.host}/login.html`
+            return
+        }
+        currentUser = user
     }
 
     async function loadRankingData() {
-        const list = await getRanking()
-        let html = ''
-        for (let item of list) {
-            html += `<tr><td>${item.nickname}</td><td>${item.score}</td></tr>`
+        const list = (await getRanking()) || []
+        document.getElementById('players-count').innerText = list.length
+        if (!list.length) {
+            document.getElementById('tbodyScore').innerHTML =
+                '<tr><td colspan="4" class="empty-state">Nenhum participante ainda.</td></tr>'
+            return
         }
+        list.sort((a, b) => b.score - a.score)
+        let html = ''
+        let position = 0
+        let lastScore = null
+        list.forEach((item, index) => {
+            if (item.score !== lastScore) {
+                position = index + 1
+                lastScore = item.score
+            }
+            const classes = []
+            if (position <= 3 && item.score > 0) classes.push(`rank-${position}`)
+            if (currentUser && currentUser.nickname === item.nickname) classes.push('current-user')
+            html += `<tr class="${classes.join(' ')}">`
+            html += `<td class="col-row">${index + 1}</td>`
+            html += `<td class="col-position"><span class="position">${position}</span></td>`
+            html += `<td class="nickname">${item.nickname}</td>`
+            html += `<td class="col-score"><span class="score">${item.score}</span></td>`
+            html += '</tr>'
+        })
         document.getElementById('tbodyScore').innerHTML = html
     }
-    
-    window.onload = function () {
-        loadUserData()
+
+    window.onload = async function () {
+        await loadUserData()
         loadRankingData()
     }
 </script>

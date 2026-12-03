@@ -17,8 +17,8 @@ bash run.sh # Ou rodar o script pelo Postgres Client
 - Senha: Postgres123
 
 ### Acessar site
-- http://localhost:8080/ (Local)
-- http://172.35.35.10:8080/ (Container)
+- http://localhost:8090/ (Local)
+- http://172.35.35.10:8090/ (Container)
 
 ### Lista de desafios
 ![image](./images/challenges.png)
